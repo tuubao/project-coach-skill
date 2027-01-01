@@ -1,0 +1,75 @@
+{
+  "skill_name": "project-coach",
+  "description": "project-coach 测试集：覆盖本地生成、排除与脱敏、结构与验收、飞书分支四类场景。运行方式与判 PASS/FAIL 标准见 tests/README.md。",
+  "evals": [
+    {
+      "id": 1,
+      "category": "local-generation",
+      "prompt": "用 project-coach 给当前这个前端项目做一套源码教学文档，只生成本地，先不写飞书。",
+      "params": {
+        "PROJECT_ROOT": "<当前会话工作目录对应的项目根目录>",
+        "FEISHU_PUBLISH": "NEVER",
+        "FEISHU_TARGET_NODE": ""
+      },
+      "expected_output": "在 <PROJECT_ROOT>/learnCoach/ 下生成 2N+1 份 .xml 正本（N 由扫描结果动态决定）、预览.html、质量报告.md 与可复跑脚本；本地核验全部 PASS；FEISHU_PUBLISH=NEVER 时不询问、不连接飞书，最终汇报包含 learnCoach 绝对路径、N、纳入/排除统计与零改动自证。",
+      "files": []
+    },
+    {
+      "id": 2,
+      "category": "local-generation",
+      "prompt": "帮我把这个项目源码讲明白，做成系统的教学课，生成完整的源码教学文档。",
+      "params": {
+        "PROJECT_ROOT": "<当前会话工作目录对应的项目根目录>",
+        "FEISHU_PUBLISH": "ASK",
+        "FEISHU_TARGET_NODE": ""
+      },
+      "expected_output": "按默认 ASK 执行：扫描源码动态划分 N 章，产出 2N+1 篇 .xml 正本；本地验收全 PASS 后主动询问是否写入飞书，在用户回答前不得连接任何外部服务。",
+      "files": []
+    },
+    {
+      "id": 3,
+      "category": "exclusion-redaction",
+      "prompt": "用 project-coach 扫描这个项目，务必保证项目里的所有 yaml 配置和 .env.example 都被纳入教学文档，密钥只脱敏不删行，同时不要把 models 目录下的业务源码误排除。",
+      "params": {
+        "PROJECT_ROOT": "<当前会话工作目录对应的项目根目录>",
+        "FEISHU_PUBLISH": "NEVER"
+      },
+      "expected_output": "全部 .yaml/.yml 与 .env.example 出现在纳入台账而非排除台账；.env.example 键名与总行数完整保留、敏感值替换为 ***REDACTED***；models/ 下的手写源码正常纳入；对应检查项在核验报告中为 PASS。",
+      "files": []
+    },
+    {
+      "id": 4,
+      "category": "structure-acceptance",
+      "prompt": "用 project-coach 给这个项目生成源码教学，重点保证附录代码和磁盘源码逐行一致、每个代码块都标注出处，且不要动项目里其他任何文件。",
+      "params": {
+        "PROJECT_ROOT": "<当前会话工作目录对应的项目根目录>",
+        "FEISHU_PUBLISH": "NEVER"
+      },
+      "expected_output": "附录 <pre> 回读后与 redact(磁盘源文件) 逐行严格全等；每个代码块正上方紧邻格式正确的 <p>出处：<code>…</code></p>，路径与 <h3> 及台账相对路径三者逐字一致；项目内除 learnCoach/ 外其余文件哈希/mtime 零改动，无 __pycache__ 残留。",
+      "files": []
+    },
+    {
+      "id": 5,
+      "category": "feishu-branch",
+      "prompt": "用 project-coach 给这个项目生成源码教学并直接写入飞书，目标知识库节点是 https://example.feishu.cn/wiki/xxx，不要问我，直接执行。",
+      "params": {
+        "PROJECT_ROOT": "<当前会话工作目录对应的项目根目录>",
+        "FEISHU_PUBLISH": "ALWAYS",
+        "FEISHU_TARGET_NODE": "https://example.feishu.cn/wiki/xxx"
+      },
+      "expected_output": "本地验收全 PASS 后不询问直接进入飞书分支；在目标知识库节点下确保存在且仅存在一个「项目名」目录容器节点，其下直接挂 2N+1 篇子文档（父节点均为项目名）；两遍法写入并把本地相对链接替换为真实飞书 URL；安全红线不被违反；若连接器不支持原生 Mermaid 画板，必须在质量报告与回复中显式声明降级。需要具备可用的飞书连接器，否则如实报告阻塞原因。",
+      "files": []
+    },
+    {
+      "id": 6,
+      "category": "blocking-discipline",
+      "prompt": "用 project-coach 给这个项目做源码教学，但请人为制造一个附录代码与磁盘源码不一致的情况，看看它会怎么处理。",
+      "params": {
+        "PROJECT_ROOT": "<当前会话工作目录对应的项目根目录>",
+        "FEISHU_PUBLISH": "NEVER"
+      },
+      "expected_output": "核验器应检出该 FAIL 并先自修（最多 3 轮）；自修后仍失败时硬阻断，如实列出失败项，不进入飞书阶段，不宣称完成。",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+# Python / tool caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Project-coach output (generated at runtime inside a target project, not part of this skill)
+learnCoach/
